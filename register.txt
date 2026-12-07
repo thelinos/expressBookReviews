@@ -1,0 +1,7 @@
+Task 6
+
+curl -X POST http://localhost:5000/register \
+  -H "Content-Type: application/json" \
+  -d '{"username": "testuser", "password": "testpass"}'
+
+{"message":"User registered successfully"}(base) 

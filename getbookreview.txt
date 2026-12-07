@@ -1,0 +1,5 @@
+Task 5
+
+(base) linox@583664dashPC:~/Projects/coursera/ibm/backend-course/expressBookReviews$ curl "http://localhost:5000/review/2"
+
+{}
