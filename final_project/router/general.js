@@ -82,6 +82,22 @@ public_users.get('/author/:author', function (req, res) {
   return res.status(200).json(books_by_author_string);
 });
 
+// Get book details based on author using async-await with Axios
+public_users.get('/api/author/:author', async (req, res) => {
+  try {
+    const { author } = req.params;
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    const response = await axios.get(`${baseUrl}/author/${encodeURIComponent(author)}`);
+    const booksByAuthor = JSON.parse(response.data);
+    return res.status(200).json(booksByAuthor);
+  } catch (error) {
+    if (error.response) {
+      return res.status(error.response.status).json(error.response.data);
+    }
+    return res.status(500).json({ message: "Error fetching books by author", error: error.message });
+  }
+});
+
 // Get all books based on title
 public_users.get('/title/:title', function (req, res) {
   const title = req.params.title;
