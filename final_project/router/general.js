@@ -1,4 +1,5 @@
 const express = require('express');
+const axios = require('axios');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
@@ -29,6 +30,18 @@ public_users.post("/register", (req, res) => {
 public_users.get('/', function (req, res) {
   const allBooks = JSON.stringify(Object.values(books));
   return res.status(200).json(allBooks);
+});
+
+// Get the book list available in the shop using async-await with Axios
+public_users.get('/api/books', async (req, res) => {
+  try {
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    const response = await axios.get(`${baseUrl}/`);
+    const bookList = JSON.parse(response.data);
+    return res.status(200).json(bookList);
+  } catch (error) {
+    return res.status(500).json({ message: "Error fetching books", error: error.message });
+  }
 });
 
 // Get book details based on ISBN
