@@ -1,0 +1,56 @@
+Task 1
+curl http://localhost:5000/
+
+"[{\"author\":\"Chinua Achebe\",\"title\":\"Things Fall Apart\",\"reviews\":{}},{\"author\":\"Hans Christian Andersen\",\"title\":\"Fairy tales\",\"reviews\":{}},{\"author\":\"Dante Alighieri\",\"title\":\"The Divine Comedy\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"The Epic Of Gilgamesh\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"The Book Of Job\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"One Thousand and One Nights\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"Njál's Saga\",\"reviews\":{}},{\"author\":\"Jane Austen\",\"title\":\"Pride and Prejudice\",\"reviews\":{}},{\"author\":\"Honoré de Balzac\",\"title\":\"Le Père Goriot\",\"reviews\":{}},{\"author\":\"Samuel Beckett\",\"title\":\"Molloy, Malone Dies, The Unnamable, the trilogy\",\"reviews\":{}}]"
+
+
+Task 2
+curl http://localhost:5000/isbn/1
+
+"[\"Chinua Achebe\",\"Things Fall Apart\",{}]"
+
+
+Task 3
+curl http://localhost:5000/author/Unknown
+
+"[{\"author\":\"Unknown\",\"title\":\"The Epic Of Gilgamesh\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"The Book Of Job\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"One Thousand and One Nights\",\"reviews\":{}},{\"author\":\"Unknown\",\"title\":\"Njál's Saga\",\"reviews\":{}}]"
+
+
+Task 4
+curl "http://localhost:5000/title/The%20Book%20Of%20Job"
+
+"[{\"author\":\"Unknown\",\"title\":\"The Book Of Job\",\"reviews\":{}}]"(base) 
+
+
+Task 5
+curl "http://localhost:5000/review/2"
+
+{}
+
+
+Task 6
+curl -X POST http://localhost:5000/register \
+  -H "Content-Type: application/json" \
+  -d '{"username": "testuser", "password": "testpass"}'
+
+{"message":"User registered successfully"}
+
+
+Task 7
+curl -X POST http://localhost:5000/customer/login   -H "Content-Type: application/json"   -d '{"username": "testuser", "password": "testpass"}'
+
+{"message":"User successfully logged in"}
+
+
+Task 8
+curl -b cookies.txt -X PUT http://localhost:5000/customer/auth/review/1 \
+  -H "Content-Type: application/json" \
+  -d '{"review": "Great book"}'
+
+{"message":"Review added successfully"}
+
+
+Task 9
+curl -b cookies.txt -X DELETE http://localhost:5000/customer/auth/review/1   -H "Content-Type: application/json"   -d '{"review": "Great book"}'
+
+{"message":"Review deleted successfully"}
