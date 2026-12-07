@@ -57,6 +57,22 @@ public_users.get('/isbn/:isbn', function (req, res) {
   }
 });
 
+// Get book details based on ISBN using async-await with Axios
+public_users.get('/api/isbn/:isbn', async (req, res) => {
+  try {
+    const { isbn } = req.params;
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    const response = await axios.get(`${baseUrl}/isbn/${isbn}`);
+    const bookDetails = JSON.parse(response.data);
+    return res.status(200).json(bookDetails);
+  } catch (error) {
+    if (error.response) {
+      return res.status(error.response.status).json(error.response.data);
+    }
+    return res.status(500).json({ message: "Error fetching book details", error: error.message });
+  }
+});
+
 // Get book details based on author
 public_users.get('/author/:author', function (req, res) {
   const author = req.params.author;
